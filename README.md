@@ -1,50 +1,41 @@
 # RSVPreader
 
-## Opis
-RSVPreader to aplikacja umożliwiająca szybkie czytanie książek w formacie EPUB za pomocą metody RSVP. Program wyświetla pojedyncze słowa z ustaloną prędkością, co ułatwia skupienie się na czytanym tekście i eliminuje potrzebę „czytania słów w głowie”.
+Lokalny czytnik EPUB dla osób, które chcą czytać własne książki metodą RSVP: słowa pojawiają się po kolei w jednym miejscu. Ciemny interfejs eksponuje bieżące słowo, a regulacja tempa i rozmiaru tekstu jest dostępna także w trakcie czytania. Aplikacja nie wysyła książek ani postępu do internetu.
 
 <div align="center">
-  <img src="img/img1.png" alt="alt text" width="400" height="600">
+  <img src="img/img1.png" alt="Ciemny interfejs RSVPreader: jedno słowo, pasek postępu oraz suwaki tempa i rozmiaru tekstu" width="640">
 </div>
-
-## Instalacja
-
-### 1. Powołanie środowiska wirtualnego
-Zaleca się korzystanie ze środowiska wirtualnego, aby zarządzać zależnościami projektu i uniknąć konfliktów między wersjami bibliotek. Aby utworzyć środowisko wirtualne, wykonaj poniższe kroki:
-
-```bash
-python -m venv env
-```
-
-Aktywuj środowisko wirtualne:
-- Na systemie Linux/macOS:
-  ```bash
-  source env/bin/activate
-  ```
-- Na systemie Windows:
-  ```bash
-  .\env\Scripts\activate
-  ```
-
-### 2. Instalacja paczek
-Zainstaluj wymagane zależności znajdujące się w pliku `requirements.txt`:
-
-```bash
-pip install -r requirements.txt
-```
-
-Plik `requirements.txt` zawiera następujące biblioteki:
-- `bs4 == 0.0.2`: Do przetwarzania HTML/XML w e-bookach.
-- `EbookLib == 0.18`: Do pracy z plikami EPUB.
-- `PyQt5 == 5.15.11`: Do stworzenia graficznego interfejsu użytkownika.
 
 ## Uruchomienie
 
-Po skonfigurowaniu środowiska i zainstalowaniu zależności aplikację można uruchomić, korzystając z poniższego polecenia w terminalu:
+W terminalu przejdź do katalogu projektu. Wymagany jest Python 3 (sprawdzona wersja: 3.12).
 
-```bash
-python app.py
+### macOS i Linux
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python app.py
 ```
 
+### Windows (PowerShell)
 
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
+```
 
+Internet jest potrzebny podczas instalacji zależności, nie podczas czytania. Otwórz EPUB bez DRM przez **Otwórz EPUB…** lub skrótem **⌘O** (macOS) albo **Ctrl+O** (Linux i Windows). **Spacja** uruchamia albo zatrzymuje czytanie. **Kontekst** pokazuje otoczenie słowa i zostawia czytnik w pauzie.
+
+## Aktualizacja bez utraty postępu
+
+W istniejącym folderze czytnika zrób kopię dotychczasowego `app.py` i zamień go na nowy. Uruchom aplikację z tego samego katalogu i otwórz książkę z tej samej ścieżki. Czytnik zachowuje zgodność z plikami `reading_progress.json` i `app_settings.json` oraz dotychczasowe zależności.
+
+Jeśli wolisz użyć nowego folderu, przed uruchomieniem skopiuj do niego oba stare pliki JSON, jeśli istnieją. Nie zmieniaj lokalizacji plików EPUB, jeśli chcesz zachować przypisany do nich postęp. Aplikacja zapisuje pozycję podczas czytania, po pauzie oraz przy zamykaniu.
+
+## Testy
+
+```sh
+QT_QPA_PLATFORM=offscreen .venv/bin/python -m unittest discover -s tests -v
+```

@@ -3,3 +3,7 @@
 *.json
 *.epub
 test*
+
+__pycache__/
+!/tests/
+!/tests/test_reader.py
